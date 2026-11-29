@@ -14,6 +14,7 @@
 #include <boost/geometry/core/cs.hpp>
 #include <boost/geometry/strategies/detail/box_intersection.hpp>
 #include <boost/geometry/strategies/detail/box_topology.hpp>
+#include <boost/geometry/strategies/detail/section.hpp>
 #include <boost/geometry/strategies/geographic/parameters.hpp>
 #include <boost/geometry/strategies/spherical/get_radius.hpp>
 #include <boost/geometry/srs/sphere.hpp>
@@ -38,6 +39,7 @@ struct umbrella_strategy
 {
     static coordinate_box_intersection box_intersection() { return {}; }
     static coordinate_box_topology box_topology() { return {}; }
+    static section_with_tolerance section() { return {}; }
 };
 
 
@@ -69,6 +71,7 @@ public:
     using cs_tag = spherical_tag;
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
+    using umbrella_strategy::section;
 
     spherical_base()
         : m_radius(1.0)
@@ -106,6 +109,7 @@ public:
     using cs_tag = spherical_tag;
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
+    using umbrella_strategy::section;
 
     srs::sphere<radius_type> model() const
     {
@@ -126,6 +130,7 @@ public:
     using cs_tag = geographic_tag;
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
+    using umbrella_strategy::section;
 
     geographic_base()
         : m_spheroid()
