@@ -12,6 +12,8 @@
 
 
 #include <boost/geometry/core/cs.hpp>
+#include <boost/geometry/algorithms/convert.hpp>
+#include <boost/geometry/strategies/cartesian/clip.hpp>
 #include <boost/geometry/strategies/detail/box_intersection.hpp>
 #include <boost/geometry/strategies/detail/box_topology.hpp>
 #include <boost/geometry/strategies/detail/clustering.hpp>
@@ -39,6 +41,15 @@ namespace detail
 
 struct umbrella_strategy
 {
+    template <typename Box, typename Point>
+    static strategy::intersection::liang_barsky<Box, Point> clip() { return {}; }
+
+    template <typename Input, typename Output>
+    static void convert_output(Input const& input, Output& output)
+    {
+        geometry::convert(input, output);
+    }
+
     static coordinate_box_intersection box_intersection() { return {}; }
     static coordinate_box_topology box_topology() { return {}; }
     static sweep_clustering clustering() { return {}; }
@@ -76,6 +87,8 @@ public:
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
     using umbrella_strategy::clustering;
+    using umbrella_strategy::clip;
+    using umbrella_strategy::convert_output;
     using umbrella_strategy::ring_topology;
     using umbrella_strategy::section;
 
@@ -116,6 +129,8 @@ public:
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
     using umbrella_strategy::clustering;
+    using umbrella_strategy::clip;
+    using umbrella_strategy::convert_output;
     using umbrella_strategy::ring_topology;
     using umbrella_strategy::section;
 
@@ -139,6 +154,8 @@ public:
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
     using umbrella_strategy::clustering;
+    using umbrella_strategy::clip;
+    using umbrella_strategy::convert_output;
     using umbrella_strategy::ring_topology;
     using umbrella_strategy::section;
 
