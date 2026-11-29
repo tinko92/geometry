@@ -16,6 +16,7 @@
 #include <boost/geometry/strategies/cartesian/clip.hpp>
 #include <boost/geometry/strategies/detail/box_intersection.hpp>
 #include <boost/geometry/strategies/detail/box_topology.hpp>
+#include <boost/geometry/strategies/detail/buffer_corner.hpp>
 #include <boost/geometry/strategies/detail/clustering.hpp>
 #include <boost/geometry/strategies/detail/ring_topology.hpp>
 #include <boost/geometry/strategies/detail/section.hpp>
@@ -53,6 +54,7 @@ struct umbrella_strategy
     static coordinate_box_intersection box_intersection() { return {}; }
     static coordinate_box_topology box_topology() { return {}; }
     static sweep_clustering clustering() { return {}; }
+    static buffer_corner_intersection buffer_corner() { return {}; }
     static area_ring_topology ring_topology() { return {}; }
     static section_with_tolerance section() { return {}; }
 };
@@ -87,6 +89,7 @@ public:
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
     using umbrella_strategy::clustering;
+    using umbrella_strategy::buffer_corner;
     using umbrella_strategy::clip;
     using umbrella_strategy::convert_output;
     using umbrella_strategy::ring_topology;
@@ -129,6 +132,7 @@ public:
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
     using umbrella_strategy::clustering;
+    using umbrella_strategy::buffer_corner;
     using umbrella_strategy::clip;
     using umbrella_strategy::convert_output;
     using umbrella_strategy::ring_topology;
@@ -154,6 +158,7 @@ public:
     using umbrella_strategy::box_intersection;
     using umbrella_strategy::box_topology;
     using umbrella_strategy::clustering;
+    using umbrella_strategy::buffer_corner;
     using umbrella_strategy::clip;
     using umbrella_strategy::convert_output;
     using umbrella_strategy::ring_topology;
