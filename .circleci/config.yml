@@ -74,7 +74,7 @@ jobs:
     <<: *config
     steps:
       - *attach_workspace
-      - run: ./$BOOST_DIR/libs/geometry/.circleci/run_test.sh algorithms test/algorithms//boost-geometry-algorithms
+      - run: ./$BOOST_DIR/libs/geometry/.circleci/run_test.sh algorithms test/algorithms//boost-geometry-algorithms 1
       - persist_to_workspace:
           root: ~/project
           paths:
@@ -157,7 +157,7 @@ jobs:
     <<: *config
     steps:
       - *attach_workspace
-      - run: ./$BOOST_DIR/libs/geometry/.circleci/run_test.sh algorithms_distance test/algorithms/distance
+      - run: ./$BOOST_DIR/libs/geometry/.circleci/run_test.sh algorithms_distance test/algorithms/distance 1
       - persist_to_workspace:
           root: ~/project
           paths:
@@ -229,7 +229,9 @@ jobs:
     <<: *config
     steps:
       - *attach_workspace
-      - run: ./$BOOST_DIR/libs/geometry/.circleci/run_test.sh algorithms_relate test/algorithms/relate
+      - run:
+          command: ./$BOOST_DIR/libs/geometry/.circleci/run_test.sh algorithms_relate test/algorithms/relate
+          no_output_timeout: 20m
       - persist_to_workspace:
           root: ~/project
           paths:
